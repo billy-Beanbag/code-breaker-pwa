@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Icons</title>
+    <style>
+        canvas { border: 1px solid #ccc; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h3>Icon Generator</h3>
+    <canvas id="icon192" width="192" height="192"></canvas>
+    <canvas id="icon512" width="512" height="512"></canvas>
+    
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#1a1a2e');
+            gradient.addColorStop(0.5, '#16213e');
+            gradient.addColorStop(1, '#0f3460');
+            
+            // Fill background with rounded rectangle
+            ctx.fillStyle = gradient;
+            ctx.roundRect(0, 0, size, size, size * 0.125);
+            ctx.fill();
+            
+            // Draw lock icon
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const lockSize = size * 0.4;
+            
+            ctx.strokeStyle = '#4ecdc4';
+            ctx.lineWidth = size * 0.03;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // Lock body
+            const bodyWidth = lockSize * 0.8;
+            const bodyHeight = lockSize * 0.6;
+            const bodyX = centerX - bodyWidth / 2;
+            const bodyY = centerY - bodyHeight / 4;
+            
+            ctx.fillStyle = '#4ecdc4';
+            ctx.roundRect(bodyX, bodyY, bodyWidth, bodyHeight, bodyWidth * 0.1);
+            ctx.fill();
+            
+            // Lock shackle
+            const shackleRadius = lockSize * 0.25;
+            const shackleY = centerY - lockSize * 0.3;
+            
+            ctx.beginPath();
+            ctx.arc(centerX, shackleY, shackleRadius, Math.PI, 0, false);
+            ctx.stroke();
+            
+            // Keyhole
+            ctx.fillStyle = '#1a1a2e';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY + size * 0.05, size * 0.02, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Key slot
+            ctx.fillRect(centerX - size * 0.01, centerY + size * 0.05, size * 0.02, size * 0.06);
+            
+            // Add emoji-style decoration
+            ctx.font = `${size * 0.15}px Arial`;
+            ctx.fillStyle = '#4ecdc4';
+            ctx.textAlign = 'center';
+            ctx.fillText('🔓', centerX, centerY + lockSize * 0.7);
+        }
+        
+        // Add roundRect method if not available
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.arcTo(x + width, y, x + width, y + radius, radius);
+                this.lineTo(x + width, y + height - radius);
+                this.arcTo(x + width, y + height, x + width - radius, y + height, radius);
+                this.lineTo(x + radius, y + height);
+                this.arcTo(x, y + height, x, y + height - radius, radius);
+                this.lineTo(x, y + radius);
+                this.arcTo(x, y, x + radius, y, radius);
+                this.closePath();
+            };
+        }
+        
+        createIcon('icon192', 192);
+        createIcon('icon512', 512);
+        
+        // Function to download canvas as PNG
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Add download buttons
+        setTimeout(() => {
+            const button192 = document.createElement('button');
+            button192.textContent = 'Download 192x192';
+            button192.onclick = () => downloadCanvas('icon192', 'icon-192.png');
+            document.body.appendChild(button192);
+            
+            const button512 = document.createElement('button');
+            button512.textContent = 'Download 512x512';
+            button512.onclick = () => downloadCanvas('icon512', 'icon-512.png');
+            document.body.appendChild(button512);
+        }, 100);
+    </script>
+</body>
+</html>

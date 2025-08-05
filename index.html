@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Breaker PWA</title>
+    <meta name="description" content="A challenging code-breaking puzzle game">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#16213e">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔓 Code Breaker</h1>
+            <p class="subtitle">Crack the secret code!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">Attempts:</span>
+                <span id="attempts">0/10</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Score:</span>
+                <span id="score">0</span>
+            </div>
+        </div>
+
+        <div class="game-board">
+            <div class="secret-code">
+                <div class="code-slot hidden" data-slot="0">?</div>
+                <div class="code-slot hidden" data-slot="1">?</div>
+                <div class="code-slot hidden" data-slot="2">?</div>
+                <div class="code-slot hidden" data-slot="3">?</div>
+            </div>
+
+            <div class="attempts-history" id="attempts-history">
+                <!-- Previous attempts will be displayed here -->
+            </div>
+
+            <div class="current-guess">
+                <div class="guess-input">
+                    <div class="code-slot input" data-position="0"></div>
+                    <div class="code-slot input" data-position="1"></div>
+                    <div class="code-slot input" data-position="2"></div>
+                    <div class="code-slot input" data-position="3"></div>
+                </div>
+                <div class="feedback">
+                    <div class="feedback-dot" data-feedback="0"></div>
+                    <div class="feedback-dot" data-feedback="1"></div>
+                    <div class="feedback-dot" data-feedback="2"></div>
+                    <div class="feedback-dot" data-feedback="3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="color-palette">
+            <div class="color-option" data-color="red" style="background-color: #ff4757;"></div>
+            <div class="color-option" data-color="blue" style="background-color: #3742fa;"></div>
+            <div class="color-option" data-color="green" style="background-color: #2ed573;"></div>
+            <div class="color-option" data-color="yellow" style="background-color: #ffa502;"></div>
+            <div class="color-option" data-color="purple" style="background-color: #a55eea;"></div>
+            <div class="color-option" data-color="orange" style="background-color: #ff6348;"></div>
+        </div>
+
+        <div class="controls">
+            <button id="submit-guess" class="btn primary" disabled>Submit Guess</button>
+            <button id="clear-guess" class="btn secondary">Clear</button>
+            <button id="new-game" class="btn secondary">New Game</button>
+        </div>
+
+        <div class="game-status" id="game-status">
+            <p>Select colors to make your guess!</p>
+        </div>
+
+        <div class="rules">
+            <details>
+                <summary>How to Play</summary>
+                <div class="rules-content">
+                    <h3>Objective</h3>
+                    <p>Guess the secret 4-color code in 10 attempts or less! Each color appears only once in the code.</p>
+                    
+                    <h3>Feedback</h3>
+                    <ul>
+                        <li><span class="feedback-example red-peg"></span> Red peg: Correct color in correct position</li>
+                        <li><span class="feedback-example yellow-peg"></span> Yellow peg: Correct color in wrong position</li>
+                    </ul>
+                    
+                    <h3>Scoring</h3>
+                    <p>Base score: 1000 points + 100 bonus points for each unused attempt!</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="install-prompt" id="install-prompt" style="display: none;">
+            <div class="install-content">
+                <h3>Install Code Breaker</h3>
+                <p>Install this app for the best experience!</p>
+                <button id="install-button" class="btn primary">Install</button>
+                <button id="dismiss-install" class="btn secondary">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
